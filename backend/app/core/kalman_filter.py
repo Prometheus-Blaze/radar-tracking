@@ -80,9 +80,7 @@ class ConstantVelocityKalmanFilter:
         self.process_noise_intensity = float(process_noise_intensity)
         self.measurement_noise_x = float(measurement_noise_x)
         self.measurement_noise_y = (
-            self.measurement_noise_x
-            if measurement_noise_y is None
-            else float(measurement_noise_y)
+            self.measurement_noise_x if measurement_noise_y is None else float(measurement_noise_y)
         )
 
         if not np.isfinite(initial_velocity_std) or initial_velocity_std <= 0.0:
@@ -198,8 +196,8 @@ class ConstantVelocityKalmanFilter:
             require_positive_definite=True,
         )
         rhs = self.H @ p_p  # shape (2, 4); equals (P_pred @ H.T).T since P_pred is symmetric
-        gain_t = solve(s, rhs, assume_a="pos")
-        return gain_t.T
+        gain_t = np.asarray(solve(s, rhs, assume_a="pos"), dtype=np.float64)
+        return np.asarray(gain_t.T, dtype=np.float64)
 
     def correct(
         self,

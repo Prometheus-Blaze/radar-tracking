@@ -1,0 +1,115 @@
+.cartesian-box {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cartesian-box__header {
+  flex-wrap: wrap;
+}
+
+.cartesian-box__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.cartesian-box__hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cartesian-box__toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.check-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.check-chip input {
+  accent-color: var(--signal-estimate);
+  width: 15px;
+  height: 15px;
+}
+
+.cartesian-box__audio-btn {
+  min-height: 32px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+.cartesian-box__canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 460px;
+}
+
+.cartesian-box__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+.cartesian-box__tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: rgba(6, 16, 28, 0.94);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  z-index: 5;
+}
+
+.cartesian-box__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding: 0.65rem var(--space-4);
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(11, 25, 44, 0.75);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+}
+
+.legend-swatch--truth {
+  background: var(--signal-truth);
+}
+
+.legend-swatch--meas {
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--signal-measurement);
+}
+
+.legend-swatch--pred {
+  border-top: 2px dashed var(--signal-prediction);
+}
+
+.legend-swatch--est {
+  background: var(--signal-estimate);
+  height: 4px;
+}

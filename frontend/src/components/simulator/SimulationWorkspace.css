@@ -1,0 +1,29 @@
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr) 330px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.workspace-center {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 570px;
+}
+
+@media (max-width: 1280px) {
+  .workspace-grid {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .workspace-grid > aside {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}

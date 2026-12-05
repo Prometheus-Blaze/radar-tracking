@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: radar-lab-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /api/v1/health
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: CORS_ORIGINS
+        value: ""

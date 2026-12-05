@@ -92,13 +92,13 @@ radar tracking/
 ## 4. Phase Implementation Checklist
 
 - [x] **Phase 0**: Workspace inspection, toolchain verification, architecture & decision records
-- [ ] **Phase 1**: Constant Velocity state-space & Kalman Filter core + unit tests
-- [ ] **Phase 2**: Target/measurement generators, deterministic seeds, metrics, Matplotlib diagnostic plots
-- [ ] **Phase 3**: FastAPI REST + WebSocket API + session manager + API/WS tests
-- [ ] **Phase 4**: Frontend React + TypeScript + Vite foundation & design token system
-- [ ] **Phase 5**: Interactive Three.js / React Three Fiber 3D radar hero + WebGL fallback
-- [ ] **Phase 6**: Live Simulation Workspace (controls, Cartesian display, telemetry, playback)
-- [ ] **Phase 7**: Scientific Analysis (7 ECharts plots, noise experiment lab, methodology, export)
-- [ ] **Phase 8**: Visual, responsive, reduced-motion, and accessibility refinement
-- [ ] **Phase 9**: Full backend + frontend + Playwright E2E + production build verification
-- [ ] **Phase 10**: Complete documentation & diagnostic evidence handover
+- [x] **Phase 1**: Constant Velocity state-space & Kalman Filter core + unit tests
+- [x] **Phase 2**: Target/measurement generators, deterministic seeds, metrics, Matplotlib diagnostic plots
+- [x] **Phase 3**: FastAPI REST + WebSocket API + session manager + API/WS tests
+- [x] **Phase 4**: Frontend React + TypeScript + Vite foundation & design token system
+- [x] **Phase 5**: Interactive Three.js / React Three Fiber 3D radar hero + WebGL fallback
+- [x] **Phase 6**: Live Simulation Workspace (controls, Cartesian display, telemetry, playback)
+- [x] **Phase 7**: Scientific Analysis (7 ECharts plots, noise experiment lab, methodology, export)
+- [x] **Phase 8**: Visual, responsive, reduced-motion, and accessibility refinement
+- [x] **Phase 9**: Full backend + frontend + Playwright E2E + production build verification
+- [x] **Phase 10**: Complete documentation & diagnostic evidence handover

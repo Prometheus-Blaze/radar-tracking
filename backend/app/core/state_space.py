@@ -163,7 +163,5 @@ def validate_covariance_matrix(
                 f"{name} must be strictly positive definite (min eigenvalue={min_eig:.3e})."
             )
     elif not is_psd:
-        raise ValueError(
-            f"{name} must be positive semidefinite (min eigenvalue={min_eig:.3e})."
-        )
+        raise ValueError(f"{name} must be positive semidefinite (min eigenvalue={min_eig:.3e}).")
     return arr
