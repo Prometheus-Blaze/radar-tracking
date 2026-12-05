@@ -1,0 +1,165 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 64px;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.navbar__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(56, 242, 199, 0.5);
+  background: rgba(56, 242, 199, 0.12);
+  color: var(--signal-estimate);
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  font-size: 1rem;
+}
+
+.navbar__brand-sub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.09em;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.navbar__link {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-instrument);
+}
+
+.navbar__link:hover {
+  color: var(--signal-estimate);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar__audio {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.navbar__audio--on {
+  border-color: rgba(56, 242, 199, 0.55);
+  background: rgba(56, 242, 199, 0.14);
+  color: var(--signal-estimate);
+}
+
+.navbar__ws {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+}
+
+.navbar__ws-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.navbar__ws--connected .navbar__ws-dot {
+  background: var(--signal-estimate);
+}
+
+.navbar__ws--connecting .navbar__ws-dot,
+.navbar__ws--reconnecting .navbar__ws-dot {
+  background: var(--signal-measurement);
+}
+
+.navbar__ws--disconnected .navbar__ws-dot {
+  background: var(--signal-alert);
+}
+
+.navbar__menu-btn {
+  display: none;
+  padding: 0.45rem;
+}
+
+.navbar__drawer {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .navbar__links,
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__menu-btn {
+    display: inline-flex;
+  }
+
+  .navbar__drawer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-navy);
+  }
+
+  .navbar__drawer-link {
+    padding: 0.65rem 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(40, 69, 97, 0.45);
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar__audio,
+  .navbar__brand-sub {
+    display: none;
+  }
+
+  .navbar__actions {
+    gap: var(--space-2);
+  }
+}

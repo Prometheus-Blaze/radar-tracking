@@ -1,0 +1,113 @@
+.exp-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.exp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.exp-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  transition: border-color var(--dur-fast) var(--ease-instrument);
+}
+
+.exp-card--active {
+  border-color: var(--signal-estimate);
+}
+
+.exp-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.exp-card__sigma {
+  font-size: 0.72rem;
+  color: var(--signal-measurement);
+}
+
+.exp-card__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.exp-card__inspect {
+  min-height: 30px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.74rem;
+}
+
+.exp-card__desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.exp-card__metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-navy);
+}
+
+.exp-card__metrics dt {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.exp-card__metrics dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.exp-val--teal {
+  color: var(--signal-estimate);
+}
+
+.exp-card__load {
+  width: 100%;
+  margin-top: auto;
+}
+
+.exp-chart-panel {
+  overflow: hidden;
+}
+
+.exp-chart-panel .panel-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.exp-chart-note {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+.exp-chart-body {
+  padding: var(--space-3);
+}
+
+.exp-loading {
+  padding: var(--space-8);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .exp-cards {
+    grid-template-columns: 1fr;
+  }
+}

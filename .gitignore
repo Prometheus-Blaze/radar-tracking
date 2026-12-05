@@ -1,0 +1,27 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+frontend/test-results/
+frontend/playwright-report/
+
+# IDE & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environment & Deployment
+.env
+.env.*
+!.env.example
+!.env.*.example
+.vercel/

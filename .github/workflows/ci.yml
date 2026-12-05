@@ -1,0 +1,151 @@
+name: CI & PR Auto-Fix
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  autofix:
+    name: Auto-Fix Lint & Formatting
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      committed: ${{ steps.commit_fix.outputs.committed }}
+    steps:
+      - name: Checkout PR head branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install backend lint tools
+        run: python -m pip install --upgrade pip && pip install ruff
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Auto-fix backend lint & formatting
+        working-directory: backend
+        run: |
+          ruff check --fix app tests scripts || true
+          ruff format app tests scripts || true
+
+      - name: Auto-fix frontend lint
+        working-directory: frontend
+        run: npm run lint -- --fix || true
+
+      - name: Commit & push auto-fixes to PR branch
+        id: commit_fix
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "style: auto-fix lint and formatting"
+            git push origin "HEAD:${{ github.head_ref }}"
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  backend:
+    name: Backend Verify (pytest, ruff, mypy)
+    needs: autofix
+    if: always() && (needs.autofix.result == 'success' || needs.autofix.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest branch state
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.autofix.outputs.committed == 'true' && github.head_ref || '' }}
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Ruff lint & format check
+        working-directory: backend
+        run: |
+          ruff check app tests scripts
+          ruff format --check app tests scripts
+
+      - name: Mypy type check
+        working-directory: backend
+        run: mypy app
+
+      - name: Pytest suite
+        working-directory: backend
+        run: pytest -v
+
+  frontend:
+    name: Frontend Verify (typecheck, lint, test, build)
+    needs: autofix
+    if: always() && (needs.autofix.result == 'success' || needs.autofix.result == 'skipped')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest branch state
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.autofix.outputs.committed == 'true' && github.head_ref || '' }}
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: TypeScript type check
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: ESLint check
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Vitest unit & component tests
+        working-directory: frontend
+        run: npm test
+
+      - name: Vite production build
+        working-directory: frontend
+        run: npm run build

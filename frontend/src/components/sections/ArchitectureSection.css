@@ -1,0 +1,97 @@
+.arch-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.arch-pipeline__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.arch-node {
+  flex: 1;
+  height: 100%;
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.arch-node__num {
+  font-size: 0.68rem;
+  color: var(--signal-estimate);
+}
+
+.arch-node__title {
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.arch-node__mod {
+  font-size: 0.74rem;
+  color: var(--signal-truth);
+}
+
+.arch-node__desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.arch-arrow {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.arch-pipeline__item:nth-child(3n) .arch-arrow {
+  display: none;
+}
+
+.arch-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.arch-info {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.arch-info__head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--signal-estimate);
+}
+
+.arch-info__head h3 {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+}
+
+.arch-info p {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.arch-info code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--signal-truth);
+}
+
+@media (max-width: 1024px) {
+  .arch-pipeline,
+  .arch-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-arrow {
+    display: none;
+  }
+}
